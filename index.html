@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro de Nombres</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 20px; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: bold; }
+    input[type="text"] { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { width: 100%; padding: 10px; background: #4F46E5; color: white; border: none; cursor: pointer; font-size: 16px; }
+    button:hover { background: #4338CA; }
+    #mensaje { margin-top: 15px; font-weight: bold; color: green; }
+    #error { margin-top: 15px; font-weight: bold; color: red; }
+  </style>
+</head>
+<body>
+  <h2>Registro de Nombres</h2>
+  <form id="formRegistro">
+    <div class="form-group">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre" required />
+    </div>
+    <button type="submit">Guardar</button>
+  </form>
+  <div id="mensaje"></div>
+  <div id="error"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseUrl = 'http://100.80.207.31:8000';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk3NjI0NTQzLCJleHAiOjE5NTUzMDQ1NDN9.LKY9vH5cwq-knNq7YWSaqcWryvCcF2F7pUxuhULAP70';
+    const sb = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+    document.getElementById('formRegistro').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value.trim();
+      const mensaje = document.getElementById('mensaje');
+      const error = document.getElementById('error');
+      mensaje.textContent = '';
+      error.textContent = '';
+
+      try {
+        const { data, err } = await sb.from('prueba de guardado').insert({ nombre });
+        if (err) throw err;
+        mensaje.textContent = 'Nombre guardado correctamente';
+        document.getElementById('formRegistro').reset();
+      } catch (err) {
+        error.textContent = 'Error al guardar: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
