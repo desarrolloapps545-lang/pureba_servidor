@@ -48,7 +48,7 @@
       error.textContent = '';
 
       try {
-        const { data, err } = await sb.from('prueba de guardado').insert({ nombre });
+        const { data, err } = await sb.from('prueba_de_guardado').insert({ nombre });
         if (err) throw err;
         mensaje.textContent = 'Nombre guardado correctamente';
         document.getElementById('formRegistro').reset();
